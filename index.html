@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ReportARG — Design System</title>
+  <meta name="description" content="Propuesta de design system para el frontend de ReportARG: tokens, tipografía, componentes y hoja de ruta.">
+  <link rel="icon" href="logos/reportarg-isotipo.svg" type="image/svg+xml">
+  <script>
+    /* Aplica el tema antes del primer pintado para evitar el parpadeo. */
+    (function () {
+      var saved = localStorage.getItem('ds-theme') || 'system';
+      var dark = saved === 'dark' || (saved === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="components/bundle.css">
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+  <a class="ds-skip" href="#ds-main">Saltar al contenido</a>
+  <header class="ds-top">
+    <button class="ds-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="ds-nav">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+    </button>
+    <a class="ds-brand" href="#/inicio">
+      <img class="ds-logo ds-logo-light" src="logos/reportarg-logo.svg" alt="ReportARG" width="150" height="30">
+      <img class="ds-logo ds-logo-dark" src="logos/reportarg-logo-dark.svg" alt="ReportARG" width="150" height="30">
+      <span class="ds-tag">Design System · propuesta</span>
+    </a>
+    <div id="ds-theme" class="ds-theme"></div>
+  </header>
+  <div class="ds-layout">
+    <nav id="ds-nav" class="ds-nav" aria-label="Secciones"></nav>
+    <div class="ds-scrim" hidden></div>
+    <main id="ds-main" class="ds-main" tabindex="-1"></main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="components/bundle.js"></script>
+  <script src="assets/previews.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
