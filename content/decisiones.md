@@ -17,6 +17,6 @@
 | 5 | Mapas en oscuro | Filtro CSS sobre los tiles · proveedor de tiles oscuros | Filtro CSS (sin dependencias nuevas) |
 | 6 | Hover del primario en oscuro | Aclarar a `brand-500` (4.03:1) · mantener `#005CE6` y marcar con un anillo | A definir (esta página muestra `brand-500`) |
 | 7 | HeroUI | Quitarlo en los fundamentos · dejarlo para otra tarea | Quitarlo (recupera el render en servidor y evita el parpadeo de tema) |
-| 8 | Primitivas de la Fase 2 | Las 12 propuestas · mínimo de 6 (`Card`, `KpiCard`, `DataTable`, `FilterBar`, `Skeleton`, `ThemeToggle`) | A definir según tiempos |
+| 8 | Primitivas de la Fase 2 | Las 12 propuestas · mínimo de 5 (`Card`, `KpiCard`, `DataTable`, `FilterBar`, `ThemeToggle`); `Skeleton` ya está implementado | A definir según tiempos |
 
 Para opinar sobre una decisión, abrí un issue en este repositorio con el número de la decisión.

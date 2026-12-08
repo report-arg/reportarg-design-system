@@ -11,7 +11,8 @@ body { margin: 0; font-family: var(--font-sans); background: var(--bg); color: v
 .ra-icon-lg { width: 20px; height: 20px; }
 :focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 @keyframes ra-spin { to { transform: rotate(360deg); } }
-@keyframes ra-shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+@keyframes ra-pulse { 50% { opacity: .5; } }
+@keyframes ra-indeterminate { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
 /* Button */
@@ -103,7 +104,18 @@ button.ra-kpi { cursor: pointer; }
 .ra-tone-primary .ra-kpi-icon { background: var(--primary-subtle); color: var(--primary-fg); }
 
 /* Skeleton */
-.ra-skel { display: block; border-radius: var(--radius-sm); background: linear-gradient(90deg, var(--surface-sunken) 25%, var(--surface-hover) 50%, var(--surface-sunken) 75%); background-size: 200% 100%; animation: ra-shimmer 1.4s ease-in-out infinite; }
+.ra-skel { display: block; background: color-mix(in srgb, var(--border) 75%, transparent); animation: ra-pulse 1.6s ease-in-out infinite; }
+.ra-skel + .ra-skel { margin-top: var(--space-2); }
+.ra-skel-text { height: 16px; border-radius: var(--radius-sm); }
+.ra-skel-circular { border-radius: var(--radius-full); }
+.ra-skel-rectangular { border-radius: 0; }
+.ra-skel-rounded { border-radius: var(--radius-control); }
+/* FetchingContainer */
+.ra-fetching { position: relative; }
+.ra-fetching-bar { position: sticky; top: 0; z-index: var(--z-sticky); height: 2px; margin-bottom: var(--space-2); overflow: hidden; border-radius: var(--radius-full); background: var(--primary-subtle); }
+.ra-fetching-bar span { display: block; width: 33%; height: 100%; border-radius: inherit; background: var(--primary); animation: ra-indeterminate 1.2s ease-in-out infinite; }
+.ra-fetching-body { transition: opacity var(--duration-fast); }
+.ra-fetching-body.is-fetching { opacity: .6; pointer-events: none; user-select: none; }
 
 /* DataTable */
 .ra-table-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); box-shadow: var(--shadow-card); overflow: hidden; }

@@ -26,10 +26,18 @@ Medido sobre el código actual del frontend. Cada hallazgo indica dónde está, 
 | Tarjetas de indicadores distintas | 6 | `KpiCard` |
 | Barras de filtros | 7 | `FilterBar` |
 | Modales inline `fixed inset-0` | 4 | `Modal` / `ConfirmModal` |
-| `animate-pulse` sueltos | 10 | `Skeleton` |
+| `animate-pulse` sueltos | 6 (eran 10) | `Skeleton` y sus presets, ya implementados |
 | Valores de `z-index` distintos | 15 | 6 tokens `z-*` |
 | Pestañas sin roles ARIA | 1 (solicitudes) | `Tabs` |
 | Cards KPI clickeables con `<div onClick>` | 5 (ReclamoStatsCards) | `KpiCard selectable` (`<button aria-pressed>`) |
+
+## Cambios recientes en develop
+
+| Qué entró | Estado frente a esta propuesta |
+|---|---|
+| `Skeleton`, `FetchingBar`, `FetchingContainer`, `ErrorStateBanner` y 9 presets (`SkeletonPresets.jsx`), con `loading.js` y `error.js` por rol y guía en `docs/skeletons_y_estados_de_carga.md` | Cubre la primitiva `Skeleton` de la Fase 2. Quedan cuatro ajustes de tokens (barra que no se anima, `rose-*` en vez de `danger`, color del bloque, 6 `animate-pulse` restantes): ver la página del componente Skeleton. |
+| `HelpTooltip` (botón "?" con popover) | Nueva primitiva. El texto usa `text-[11px]`, debajo del mínimo de la escala: pasa a `text-caption` (13px). Le faltan `aria-describedby`/`aria-controls` entre el botón y el popover. |
+| `AdminNavbar` ahora compone `AppNavbar` | Avance de la unificación de navbars de la Fase 3; los shells siguen siendo dos. |
 
 ## CSS legacy
 

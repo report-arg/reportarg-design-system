@@ -17,8 +17,12 @@ export interface CardProps { title?: React.ReactNode; description?: React.ReactN
 export declare function Card(props: CardProps): React.ReactElement;
 export interface KpiCardProps { label: string; value?: React.ReactNode; helper?: React.ReactNode; icon?: IconName; tone?: 'primary' | 'success' | 'warning' | 'danger'; loading?: boolean; selectable?: boolean; selected?: boolean; onSelect?: () => void; href?: string }
 export declare function KpiCard(props: KpiCardProps): React.ReactElement;
-export interface SkeletonProps { variant?: 'block' | 'text'; lines?: number; width?: number | string; height?: number | string; circle?: boolean }
+export interface SkeletonProps { variant?: 'text' | 'circular' | 'rectangular' | 'rounded'; width?: number | string; height?: number | string; className?: string; style?: React.CSSProperties }
 export declare function Skeleton(props: SkeletonProps): React.ReactElement;
+export interface FetchingContainerProps { isFetching?: boolean; children?: React.ReactNode }
+export declare function FetchingContainer(props: FetchingContainerProps): React.ReactElement;
+export interface ErrorStateBannerProps { title?: string; message?: React.ReactNode; onRetry?: () => void }
+export declare function ErrorStateBanner(props: ErrorStateBannerProps): React.ReactElement;
 export interface DataTableColumn<T = any> { header: React.ReactNode; key?: string; render?: (row: T) => React.ReactNode; align?: 'left' | 'right' | 'center' }
 export interface DataTableProps<T = any> { columns: DataTableColumn<T>[]; rows?: T[]; caption?: string; loading?: boolean; error?: string; emptyTitle?: string; emptyDescription?: string; mobileCards?: boolean }
 export declare function DataTable(props: DataTableProps): React.ReactElement;
@@ -40,4 +44,4 @@ export interface PageHeaderProps { title: React.ReactNode; description?: React.R
 export declare function PageHeader(props: PageHeaderProps): React.ReactElement;
 export interface AppShellProps { navigation: { label: string; icon: IconName; active?: boolean }[]; children?: React.ReactNode }
 export declare function AppShell(props: AppShellProps): React.ReactElement;
-declare global { interface Window { ReportARG: { Button: typeof Button; Input: typeof Input; Select: typeof Select; Badge: typeof Badge; ReclamoStatusBadge: typeof ReclamoStatusBadge; Card: typeof Card; KpiCard: typeof KpiCard; Skeleton: typeof Skeleton; DataTable: typeof DataTable; FilterBar: typeof FilterBar; Alert: typeof Alert; Tabs: typeof Tabs; EmptyState: typeof EmptyState; Avatar: typeof Avatar; Modal: typeof Modal; ThemeToggle: typeof ThemeToggle; PageHeader: typeof PageHeader; AppShell: typeof AppShell } } }
+declare global { interface Window { ReportARG: { Button: typeof Button; Input: typeof Input; Select: typeof Select; Badge: typeof Badge; ReclamoStatusBadge: typeof ReclamoStatusBadge; Card: typeof Card; KpiCard: typeof KpiCard; Skeleton: typeof Skeleton; FetchingContainer: typeof FetchingContainer; ErrorStateBanner: typeof ErrorStateBanner; DataTable: typeof DataTable; FilterBar: typeof FilterBar; Alert: typeof Alert; Tabs: typeof Tabs; EmptyState: typeof EmptyState; Avatar: typeof Avatar; Modal: typeof Modal; ThemeToggle: typeof ThemeToggle; PageHeader: typeof PageHeader; AppShell: typeof AppShell } } }

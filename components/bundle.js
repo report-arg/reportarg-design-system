@@ -1,4 +1,4 @@
-/* @ds-bundle: {"format":4,"namespace":"ReportARG","components":[{"name":"Button"},{"name":"Input"},{"name":"Select"},{"name":"Badge"},{"name":"ReclamoStatusBadge"},{"name":"Card"},{"name":"KpiCard"},{"name":"Skeleton"},{"name":"DataTable"},{"name":"FilterBar"},{"name":"Alert"},{"name":"Tabs"},{"name":"EmptyState"},{"name":"Avatar"},{"name":"Modal"},{"name":"ThemeToggle"},{"name":"PageHeader"},{"name":"AppShell"}]} */
+/* @ds-bundle: {"format":4,"namespace":"ReportARG","components":[{"name":"Button"},{"name":"Input"},{"name":"Select"},{"name":"Badge"},{"name":"ReclamoStatusBadge"},{"name":"Card"},{"name":"KpiCard"},{"name":"Skeleton"},{"name":"FetchingContainer"},{"name":"ErrorStateBanner"},{"name":"DataTable"},{"name":"FilterBar"},{"name":"Alert"},{"name":"Tabs"},{"name":"EmptyState"},{"name":"Avatar"},{"name":"Modal"},{"name":"ThemeToggle"},{"name":"PageHeader"},{"name":"AppShell"}]} */
 (function () {
   var React = window.React;
   var h = React.createElement;
@@ -143,13 +143,25 @@
       props.children);
   }
 
+  /* Misma API que src/components/ui/Skeleton.jsx: variant text | circular | rectangular | rounded. */
   function Skeleton(props) {
-    if (props.variant === 'text') {
-      var n = props.lines || 3, items = [];
-      for (var i = 0; i < n; i++) items.push(h('span', { key: i, className: 'ra-skel', style: { height: 12, width: i === n - 1 ? '60%' : '100%' } }));
-      return h('div', { style: { display: 'flex', flexDirection: 'column', gap: 8 }, 'aria-hidden': true }, items);
-    }
-    return h('span', { className: 'ra-skel', 'aria-hidden': true, style: { width: props.width || '100%', height: props.height || 16, borderRadius: props.circle ? '9999px' : undefined } });
+    var v = props.variant || 'rounded';
+    return h('span', { className: cn('ra-skel', 'ra-skel-' + v, props.className), 'aria-hidden': true,
+      style: Object.assign({ width: props.width, height: props.height }, props.style) });
+  }
+
+  /* Conserva los datos previos al filtrar o paginar; solo atenúa y muestra la barra de progreso. */
+  function FetchingContainer(props) {
+    return h('div', { className: 'ra-fetching' },
+      props.isFetching ? h('div', { className: 'ra-fetching-bar', role: 'status', 'aria-live': 'polite', 'aria-label': 'Actualizando resultados' }, h('span')) : null,
+      h('div', { className: cn('ra-fetching-body', props.isFetching && 'is-fetching'), 'aria-busy': props.isFetching || undefined }, props.children));
+  }
+
+  /* Error recuperable: usa Alert danger (tokens), nunca un estado vacío. */
+  function ErrorStateBanner(props) {
+    return h(Alert, { tone: 'danger', title: props.title || 'No pudimos cargar esta sección',
+      action: typeof props.onRetry === 'function' ? h(Button, { variant: 'secondary', size: 'sm', leftIcon: 'reset', onClick: props.onRetry }, 'Reintentar') : null },
+      props.message || 'Ocurrió un problema al consultar los datos. Intentá nuevamente.');
   }
 
   function KpiCard(props) {
@@ -164,7 +176,7 @@
       h('div', { className: 'ra-kpi-top' },
         h('span', { className: 'ra-kpi-label' }, props.label),
         props.icon ? h('span', { className: 'ra-kpi-icon' }, h(Icon, { name: props.icon })) : null),
-      props.loading ? h(Skeleton, { width: 72, height: 30 }) : h('p', { className: 'ra-kpi-value' }, props.value),
+      props.loading ? h(Skeleton, { variant: 'text', width: 72, height: 30 }) : h('p', { className: 'ra-kpi-value' }, props.value),
       props.helper ? h('p', { className: 'ra-kpi-helper' }, props.helper) : null);
   }
 
@@ -193,7 +205,7 @@
     var body;
     if (props.loading) {
       body = [0, 1, 2].map(function (r) {
-        return h('tr', { key: r }, columns.map(function (c, i) { return h('td', { key: i }, h(Skeleton, { width: i === 0 ? '70%' : '50%', height: 12 })); }));
+        return h('tr', { key: r }, columns.map(function (c, i) { return h('td', { key: i }, h(Skeleton, { variant: 'text', width: i === 0 ? '70%' : '50%', height: 12 })); }));
       });
     } else if (props.error) {
       body = h('tr', null, h('td', { colSpan: columns.length, className: 'ra-table-state' },
@@ -328,7 +340,7 @@
       h('main', { className: 'ra-shell-main' }, props.children));
   }
 
-  var api = { Button: Button, Input: Input, Select: Select, Badge: Badge, ReclamoStatusBadge: ReclamoStatusBadge, Card: Card, KpiCard: KpiCard, Skeleton: Skeleton,
+  var api = { Button: Button, Input: Input, Select: Select, Badge: Badge, ReclamoStatusBadge: ReclamoStatusBadge, Card: Card, KpiCard: KpiCard, Skeleton: Skeleton, FetchingContainer: FetchingContainer, ErrorStateBanner: ErrorStateBanner,
     DataTable: DataTable, FilterBar: FilterBar, Alert: Alert, Tabs: Tabs, EmptyState: EmptyState, Avatar: Avatar, Modal: Modal, ThemeToggle: ThemeToggle,
     PageHeader: PageHeader, AppShell: AppShell, Icon: Icon };
   window.ReportARG = Object.assign(window.ReportARG || {}, api);

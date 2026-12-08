@@ -15,11 +15,13 @@ Cada fase cierra con `npm run lint`, `npm test -- --runInBand`, `npm run build` 
 
 ## Fase 2 — Primitivas
 
-`cn()`, `Card`, `KpiCard`, `Skeleton`, `DataTable`, `FilterBar`, `PageSection`, `Tabs`, `Avatar`, `Drawer`, `Alert` y `ThemeToggle`. Modernizar `Button`, `Input`, `Textarea`, `Select`, `Combobox`, `Badge`, `ReclamoStatusBadge`, `Modal`, `ConfirmModal`, `EmptyState` y el `Toaster`. Tests unitarios por primitiva.
+`cn()`, `Card`, `KpiCard`, `DataTable`, `FilterBar`, `PageSection`, `Tabs`, `Avatar`, `Drawer`, `Alert` y `ThemeToggle`. Modernizar `Button`, `Input`, `Textarea`, `Select`, `Combobox`, `Badge`, `ReclamoStatusBadge`, `Modal`, `ConfirmModal`, `EmptyState`, `HelpTooltip` y el `Toaster`.
+
+**Ya hecho:** `Skeleton`, `FetchingContainer`, `ErrorStateBanner` y sus presets. En esta fase solo se pasan a tokens (`danger` en el banner, keyframe propio para la barra) y se reemplazan los 6 `animate-pulse` que quedan. Tests unitarios por primitiva.
 
 ## Fase 3 — Layouts
 
-Un solo `AppShell` para los tres roles (sidebar de 256px, contenido de 1280px, drawer en mobile), con la navegación de cada rol definida en su `layout.js`. `AppNavbar` y `AdminNavbar` unificados con espacios para búsqueda, ciudad, notificaciones y perfil (con `ThemeToggle`). Se retira `.home-*`.
+Un solo `AppShell` para los tres roles (sidebar de 256px, contenido de 1280px, drawer en mobile), con la navegación de cada rol definida en su `layout.js`. `AppNavbar` y `AdminNavbar` unificados (ya empezado: `AdminNavbar` compone `AppNavbar`) con espacios para búsqueda, ciudad, notificaciones y perfil (con `ThemeToggle`). Se retira `.home-*`.
 
 ## Fase 4 — Vista por vista
 
